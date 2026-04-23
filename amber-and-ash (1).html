@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amber & Ash — Turning Spaces Into Stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FDFAF5;
+    --beige: #E8DDD0;
+    --sand: #D4C4B0;
+    --amber: #C9A87C;
+    --amber-dark: #A8855A;
+    --ash: #6B6560;
+    --dark: #2C2825;
+    --text-light: #8A8078;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(253,250,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,124,0.15);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--amber); font-style: italic; }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ash); text-decoration: none;
+    position: relative; transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px;
+    background: var(--amber); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-icons { display: flex; gap: 1.2rem; }
+  .nav-icons svg { width: 20px; height: 20px; stroke: var(--ash); cursor: pointer; transition: stroke 0.3s; }
+  .nav-icons svg:hover { stroke: var(--amber); }
+
+  .menu-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .menu-toggle span { width: 22px; height: 1px; background: var(--dark); transition: all 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    background: var(--cream);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 5rem 6rem 6rem;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 40px; height: 1px; background: var(--amber);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--dark); margin-bottom: 0.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--amber); }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic; font-weight: 300;
+    color: var(--ash); margin-bottom: 1.5rem; letter-spacing: 0.02em;
+  }
+
+  .hero-desc {
+    font-size: 0.85rem; line-height: 1.8; color: var(--text-light);
+    max-width: 340px; margin-bottom: 2.8rem; letter-spacing: 0.02em;
+  }
+
+  .hero-btns { display: flex; gap: 1.2rem; align-items: center; }
+
+  .btn-primary {
+    padding: 1rem 2.2rem;
+    background: var(--amber); color: var(--warm-white);
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.3s; font-family: 'Jost', sans-serif;
+  }
+  .btn-primary:hover { background: var(--amber-dark); transform: translateY(-2px); }
+
+  .btn-ghost {
+    padding: 1rem 2.2rem;
+    background: transparent; color: var(--dark);
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid var(--sand); cursor: pointer;
+    transition: all 0.3s; font-family: 'Jost', sans-serif;
+  }
+  .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-right img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 6s ease;
+  }
+  .hero-right:hover img { transform: scale(1.03); }
+
+  .hero-badge {
+    position: absolute; bottom: 3rem; left: -2rem;
+    background: var(--warm-white); padding: 1.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  }
+  .hero-badge p { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); }
+  .hero-badge strong { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--dark); }
+
+  /* MARQUEE */
+  .marquee-strip {
+    background: var(--dark); color: var(--cream);
+    padding: 0.9rem 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-track span {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .marquee-track .dot { color: var(--amber); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::before { content: '—'; }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;
+    color: var(--dark); line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--amber); }
+
+  /* CATEGORIES */
+  .categories { background: var(--warm-white); }
+  .categories-header { text-align: center; max-width: 500px; margin: 0 auto 3.5rem; }
+
+  .cat-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .cat-card {
+    position: relative; overflow: hidden; cursor: pointer;
+    aspect-ratio: 3/4;
+  }
+  .cat-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .cat-card:hover img { transform: scale(1.08); }
+  .cat-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(44,40,37,0.75) 0%, transparent 60%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1.5rem;
+    transition: background 0.3s;
+  }
+  .cat-card:hover .cat-overlay { background: linear-gradient(to top, rgba(44,40,37,0.85) 0%, transparent 50%); }
+  .cat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 300; color: #fff; margin-bottom: 0.3rem;
+  }
+  .cat-count { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .cat-arrow {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    width: 36px; height: 36px; background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: translateX(-5px);
+    transition: all 0.3s;
+  }
+  .cat-card:hover .cat-arrow { opacity: 1; transform: translateX(0); }
+  .cat-arrow svg { width: 14px; height: 14px; stroke: #fff; }
+
+  /* PRODUCTS */
+  .products { background: var(--cream); }
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    max-width: 1200px; margin: 0 auto 3rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .view-all {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--amber); text-decoration: none; border-bottom: 1px solid currentColor;
+    padding-bottom: 2px; transition: color 0.3s;
+  }
+  .view-all:hover { color: var(--amber-dark); }
+
+  .products-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--warm-white);
+    cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(44,40,37,0.1); }
+
+  .product-img {
+    position: relative; overflow: hidden; aspect-ratio: 3/4;
+  }
+  .product-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .product-card:hover .product-img img { transform: scale(1.05); }
+
+  .product-tag {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--amber); color: #fff;
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .product-wish {
+    position: absolute; top: 1rem; right: 1rem;
+    width: 34px; height: 34px; background: rgba(253,250,245,0.9);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: translateY(-4px);
+    transition: all 0.3s; cursor: pointer;
+  }
+  .product-card:hover .product-wish { opacity: 1; transform: translateY(0); }
+  .product-wish svg { width: 15px; height: 15px; stroke: var(--ash); }
+
+  .product-info { padding: 1.2rem 1.2rem 1.4rem; }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 400; color: var(--dark);
+    margin-bottom: 0.3rem; line-height: 1.3;
+  }
+  .product-sub { font-size: 0.72rem; color: var(--text-light); letter-spacing: 0.05em; margin-bottom: 0.8rem; }
+  .product-price {
+    font-size: 0.85rem; color: var(--amber-dark); font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .product-add {
+    display: block; width: 100%;
+    margin-top: 0.9rem; padding: 0.75rem;
+    background: var(--dark); color: var(--cream);
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    border: none; cursor: pointer; font-family: 'Jost', sans-serif;
+    transition: all 0.3s; opacity: 0; transform: translateY(4px);
+  }
+  .product-card:hover .product-add { opacity: 1; transform: translateY(0); }
+  .product-add:hover { background: var(--amber); }
+
+  /* ABOUT */
+  .about {
+    background: var(--dark); color: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    padding: 0;
+  }
+  .about-img { position: relative; min-height: 560px; overflow: hidden; }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+  .about-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, transparent 60%, var(--dark));
+  }
+
+  .about-content {
+    padding: 6rem 5rem 6rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .about-content .section-label { color: var(--amber); }
+  .about-content .section-title { color: var(--cream); margin-bottom: 1.8rem; }
+  .about-text {
+    font-size: 0.9rem; line-height: 2; color: rgba(245,240,232,0.65);
+    margin-bottom: 2.5rem; max-width: 380px;
+  }
+
+  .about-stats { display: flex; gap: 3rem; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; color: var(--amber);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.5); margin-top: 0.3rem; }
+
+  /* WHY US */
+  .why { background: var(--cream); text-align: center; }
+  .why-header { max-width: 500px; margin: 0 auto 4rem; }
+  .why .section-label { justify-content: center; }
+  .why .section-label::before { display: none; }
+
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 1100px; margin: 0 auto; }
+
+  .why-card { padding: 2.5rem 1.5rem; transition: transform 0.3s; }
+  .why-card:hover { transform: translateY(-4px); }
+  .why-icon {
+    width: 56px; height: 56px; margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .why-icon svg { width: 24px; height: 24px; stroke: #fff; fill: none; }
+  .why-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 400; color: var(--dark); margin-bottom: 0.8rem;
+  }
+  .why-card-text { font-size: 0.8rem; line-height: 1.8; color: var(--text-light); }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--beige);
+    text-align: center; padding: 5rem 4rem;
+  }
+  .newsletter .section-title { margin-bottom: 1rem; }
+  .newsletter p { font-size: 0.85rem; color: var(--ash); margin-bottom: 2.5rem; }
+  .newsletter-form { display: flex; gap: 0; max-width: 420px; margin: 0 auto; }
+  .newsletter-form input {
+    flex: 1; padding: 1rem 1.5rem;
+    border: 1px solid var(--sand); background: var(--warm-white);
+    font-size: 0.8rem; font-family: 'Jost', sans-serif; color: var(--dark);
+    outline: none; letter-spacing: 0.05em;
+  }
+  .newsletter-form input::placeholder { color: var(--text-light); }
+  .newsletter-form button {
+    padding: 1rem 1.8rem;
+    background: var(--amber); color: #fff; border: none; cursor: pointer;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    font-family: 'Jost', sans-serif; transition: background 0.3s;
+  }
+  .newsletter-form button:hover { background: var(--amber-dark); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: var(--cream);
+    padding: 4rem 4rem 2rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(245,240,232,0.1);
+    margin-bottom: 2rem;
+  }
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; margin-bottom: 1rem;
+  }
+  .footer-brand-name em { font-style: italic; color: var(--amber); }
+  .footer-desc { font-size: 0.8rem; line-height: 1.9; color: rgba(245,240,232,0.5); max-width: 260px; margin-bottom: 1.8rem; }
+  .footer-social { display: flex; gap: 0.8rem; }
+  .footer-social a {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(245,240,232,0.15);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .footer-social a:hover { border-color: var(--amber); background: var(--amber); }
+  .footer-social svg { width: 15px; height: 15px; stroke: rgba(245,240,232,0.6); }
+  .footer-social a:hover svg { stroke: #fff; }
+
+  .footer-col-title {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1.5rem;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.8rem; }
+  .footer-links a {
+    font-size: 0.8rem; color: rgba(245,240,232,0.5); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.72rem; color: rgba(245,240,232,0.3); }
+  .footer-bottom a { color: var(--amber); text-decoration: none; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--dark); color: var(--cream);
+    padding: 1rem 1.8rem; font-size: 0.8rem; letter-spacing: 0.05em;
+    opacity: 0; transform: translateY(10px);
+    transition: all 0.4s; pointer-events: none; z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 5rem 2.5rem; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 5rem 3rem; }
+    .hero-right { min-height: 50vh; }
+    .about { grid-template-columns: 1fr; }
+    .about-img { min-height: 350px; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--warm-white); justify-content: center; align-items: center; gap: 2rem; z-index: 99; }
+    .menu-toggle { display: flex; z-index: 100; }
+    section { padding: 4rem 1.5rem; }
+    .cat-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .products-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .hero-left { padding: 3rem 1.5rem; }
+    .hero-btns { flex-direction: column; }
+    .btn-primary, .btn-ghost { text-align: center; width: 200px; }
+    .about-content { padding: 3rem 1.5rem; }
+    .about-stats { gap: 2rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .products-header { flex-direction: column; align-items: flex-start; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form input, .newsletter-form button { width: 100%; }
+  }
+
+  @media (max-width: 480px) {
+    .cat-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+  }
+
+  /* MIRRORS GALLERY */
+  .mirrors { background: var(--warm-white); }
+  .mirrors-header { text-align: center; max-width: 500px; margin: 0 auto 3.5rem; }
+  .mirrors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+    max-width: 1200px;
+    margin: 0 auto 1.2rem;
+  }
+  .mirrors-grid-bottom {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .mirror-tile {
+    position: relative; overflow: hidden; cursor: pointer;
+    aspect-ratio: 3/4; background: var(--beige);
+  }
+  .mirror-tile.wide { aspect-ratio: 4/3; }
+  .mirror-tile img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .mirror-tile:hover img { transform: scale(1.06); }
+  .mirror-tile-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(44,40,37,0.7) 0%, transparent 70%);
+    padding: 1.2rem 1rem 0.9rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 300; color: #fff;
+    letter-spacing: 0.03em;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .mirror-tile:hover .mirror-tile-label { opacity: 1; }
+
+  /* TEAM */
+  .team { background: var(--cream); text-align: center; }
+  .team-header { max-width: 500px; margin: 0 auto 4rem; }
+  .team .section-label { justify-content: center; }
+  .team .section-label::before { display: none; }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .team-card { transition: transform 0.3s; }
+  .team-card:hover { transform: translateY(-6px); }
+  .team-avatar {
+    width: 100px; height: 100px;
+    background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+    border-radius: 50%; margin: 0 auto 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 400; color: var(--dark);
+    margin-bottom: 0.4rem;
+  }
+  .team-role {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 0.8rem;
+  }
+  .team-divider {
+    width: 30px; height: 1px; background: var(--sand);
+    margin: 0 auto;
+  }
+
+  @media (max-width: 1024px) {
+    .mirrors-grid { grid-template-columns: repeat(2, 1fr); }
+    .mirrors-grid-bottom { grid-template-columns: repeat(2, 1fr); }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .mirrors-grid { grid-template-columns: 1fr 1fr; }
+    .mirrors-grid-bottom { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  }
+  @media (max-width: 480px) {
+    .mirrors-grid { grid-template-columns: 1fr; }
+    .mirrors-grid-bottom { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Amber <em>&</em> Ash</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#">Home</a></li>
+    <li><a href="#categories">Shop</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-icons">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+  </div>
+  <div class="menu-toggle" id="menuToggle">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <p class="hero-eyebrow">New Collection 2025</p>
+    <h1 class="hero-title">Amber<br><em>& Ash</em></h1>
+    <p class="hero-tagline">Turning spaces into stories</p>
+    <p class="hero-desc">Budget-friendly home decor that transforms your space. Every piece crafted to bring warmth, personality, and beauty into your home.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Shop Now</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="/mnt/user-data/uploads/9.jpeg" alt="Amber & Ash — Cozy home aesthetic">
+    <div class="hero-badge">
+      <p>Starting from</p>
+      <strong>PKR 2,999</strong>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Lamps</span><span class="dot">✦</span>
+    <span>Wall Decor</span><span class="dot">✦</span>
+    <span>Vases</span><span class="dot">✦</span>
+    <span>Mirrors</span><span class="dot">✦</span>
+    <span>Shelves</span><span class="dot">✦</span>
+    <span>Home Accessories</span><span class="dot">✦</span>
+    <span>Aesthetic Living</span><span class="dot">✦</span>
+    <span>Premium Decor</span><span class="dot">✦</span>
+    <!-- Repeat for seamless loop -->
+    <span>Lamps</span><span class="dot">✦</span>
+    <span>Wall Decor</span><span class="dot">✦</span>
+    <span>Vases</span><span class="dot">✦</span>
+    <span>Mirrors</span><span class="dot">✦</span>
+    <span>Shelves</span><span class="dot">✦</span>
+    <span>Home Accessories</span><span class="dot">✦</span>
+    <span>Aesthetic Living</span><span class="dot">✦</span>
+    <span>Premium Decor</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="categories-header">
+    <p class="section-label">Browse</p>
+    <h2 class="section-title">Shop by <em>Category</em></h2>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card fade-up">
+      <img src="WhatsApp Image 2026-04-20 at 8.43.34 PM.jpeg" alt="Lamps">
+      <div class="cat-overlay">
+        <p class="cat-name">Lamps</p>
+        <p class="cat-count">10 pieces</p>
+      </div>
+      <div class="cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+    <div class="cat-card fade-up">
+      <img src="WhatsApp Image 2026-04-20 at 8.45.34 PM (2).jpeg"eg" alt="Wall Decor & Shelves">
+      <div class="cat-overlay">
+        <p class="cat-name">Wall Decor</p>
+        <p class="cat-count">8 pieces</p>
+      </div>
+      <div class="cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+    <div class="cat-card fade-up">
+      <img src="WhatsApp Image 2026-04-20 at 8.53.32 PM.jpeg" alt="Mirrors">
+      <div class="cat-overlay">
+        <p class="cat-name">Mirrors</p>
+        <p class="cat-count">6 pieces</p>
+      </div>
+      <div class="cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+    <div class="cat-card fade-up">
+      <img src="WhatsApp Image 2026-04-20 at 8.46.39 PM.jpeg" alt="Vase">
+      <div class="cat-overlay">
+        <p class="cat-name">Vases</p>
+        <p class="cat-count">12 pieces</p>
+      </div>
+      <div class="cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <div>
+      <p class="section-label">Featured</p>
+      <h2 class="section-title">Curated <em>Pieces</em></h2>
+    </div>
+    <a href="#" class="view-all">View All Products</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 8.43.07 PM.jpeg" alt="Golden Wings Wall Sconce">
+        <span class="product-tag">Bestseller</span>
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="WhatsApp Image 2026-04-20 at 8.43.07 PM.jpeg"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Golden Wings Wall Sconce</p>
+        <p class="product-sub">Butterfly LED Wall Lamp</p>
+        <p class="product-price">PKR 12,500</p>
+        <button class="product-add" onclick="addToCart('Golden Wings Wall Sconce')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 8.42.24 PM.jpeg"alt="Bloom Table Lamp">
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Bloom Table Lamp</p>
+        <p class="product-sub">Spiral Floral Desk Lamp</p>
+        <p class="product-price">PKR 8,900</p>
+        <button class="product-add" onclick="addToCart('Bloom Table Lamp')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 8.42.26 PM.jpeg"alt="Crescent Moon Lamp">
+        <span class="product-tag">New</span>
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Crescent Moon Lamp</p>
+        <p class="product-sub">Gold Arc Globe Table Lamp</p>
+        <p class="product-price">PKR 14,200</p>
+        <button class="product-add" onclick="addToCart('Crescent Moon Lamp')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 8.42.25 PM (1).jpeg" alt="Infinity Twist LED">
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Infinity Twist LED</p>
+        <p class="product-sub">Modern Spiral Bedside Lamp</p>
+        <p class="product-price">PKR 11,800</p>
+        <button class="product-add" onclick="addToCart('Infinity Twist LED')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 9.53.47 PM.jpeg" alt="Luna Glow Lamp">
+        <span class="product-tag">Fan Fave</span>
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Luna Glow Lamp</p>
+        <p class="product-sub">3D Moon Night Light</p>
+        <p class="product-price">PKR 9,500</p>
+        <button class="product-add" onclick="addToCart('Luna Glow Lamp')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 9.37.04 PM.jpeg" alt="Petal Glow Lamp">
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Petal Glow Lamp</p>
+        <p class="product-sub">Pink Ceramic Pleated Lamp</p>
+        <p class="product-price">PKR 16,800</p>
+        <button class="product-add" onclick="addToCart('Petal Glow Lamp')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 9.37.03 PM.jpeg" alt="Tulip Crystal Lamp">
+        <span class="product-tag">New</span>
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Tulip Crystal Lamp</p>
+        <p class="product-sub">Gold Floral Glass Desk Lamp</p>
+        <p class="product-price">PKR 13,200</p>
+        <button class="product-add" onclick="addToCart('Tulip Crystal Lamp')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 9.37.03 PM (1).jpeg" alt="Swirl Glow Lamp">
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Swirl Glow Lamp</p>
+        <p class="product-sub">Twisted White Table Lamp</p>
+        <p class="product-price">PKR 7,800</p>
+        <button class="product-add" onclick="addToCart('Swirl Glow Lamp')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 8.43.34 PM (1).jpeg" alt="Ripple Glow Lamp">
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Ripple Glow Lamp</p>
+        <p class="product-sub">Ribbed Ceramic Table Lamp</p>
+        <p class="product-price">PKR 9,200</p>
+        <button class="product-add" onclick="addToCart('Ripple Glow Lamp')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 8.43.34 PM (2).jpeg" alt="Monarch Table Lamp">
+        <span class="product-tag">Bestseller</span>
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Monarch Table Lamp</p>
+        <p class="product-sub">Gold Butterfly Acrylic Lamp</p>
+        <p class="product-price">PKR 10,500</p>
+        <button class="product-add" onclick="addToCart('Monarch Table Lamp')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 8.45.34 PM.jpeg" alt="Driftwood Wave Shelf">
+        <span class="product-tag">New</span>
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Driftwood Wave Shelf</p>
+        <p class="product-sub">Organic Curved Oak Wall Shelf</p>
+        <p class="product-price">PKR 18,500</p>
+        <button class="product-add" onclick="addToCart('Driftwood Wave Shelf')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 9.58.35 PM.jpeg" alt="Silhouette Float Shelf">
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Silhouette Float Shelf</p>
+        <p class="product-sub">Curved Walnut Floating Shelf</p>
+        <p class="product-price">PKR 15,900</p>
+        <button class="product-add" onclick="addToCart('Silhouette Float Shelf')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 8.45.34 PM (2).jpeg" alt="Nordic Arch Shelf Set">
+        <span class="product-tag">Fan Fave</span>
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Nordic Arch Shelf Set</p>
+        <p class="product-sub">Rounded Edge Oak Wall Shelves</p>
+        <p class="product-price">PKR 22,000</p>
+        <button class="product-add" onclick="addToCart('Nordic Arch Shelf Set')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 10.01.18 PM.jpeg" alt="Sunrise Wall Panel">
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Sunrise Wall Panel</p>
+        <p class="product-sub">Gold Arc Decorative Wall Panel</p>
+        <p class="product-price">PKR 11,200</p>
+        <button class="product-add" onclick="addToCart('Sunrise Wall Panel')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 10.03.23 PM.jpeg" alt="Copper Petal Vase">
+        <span class="product-tag">New</span>
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Copper Petal Vase</p>
+        <p class="product-sub">Ribbed Ceramic with Gold Foil</p>
+        <p class="product-price">PKR 4,500</p>
+        <button class="product-add" onclick="addToCart('Copper Petal Vase')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 8.46.38 PM.jpeg" alt="Shell Bloom Vase">
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Shell Bloom Vase</p>
+        <p class="product-sub">Scalloped Ceramic Flower Vase</p>
+        <p class="product-price">PKR 6,200</p>
+        <button class="product-add" onclick="addToCart('Shell Bloom Vase')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 8.46.37 PM (1).jpeg" alt="Golden Hour Vase">
+        <span class="product-tag">Bestseller</span>
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Golden Hour Vase</p>
+        <p class="product-sub">Ribbed Ceramic with Pampas</p>
+        <p class="product-price">PKR 5,800</p>
+        <button class="product-add" onclick="addToCart('Golden Hour Vase')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 8.46.31 PM (1).jpeg" alt="Whisper Vase">
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Whisper Vase</p>
+        <p class="product-sub">Minimalist Ribbed Bud Vase</p>
+        <p class="product-price">PKR 3,900</p>
+        <button class="product-add" onclick="addToCart('Whisper Vase')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 8.46.40 PM.jpeg" alt="Marbled Dreams Vase">
+        <span class="product-tag">New</span>
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Marbled Dreams Vase</p>
+        <p class="product-sub">Swirl Ceramic Statement Vase</p>
+        <p class="product-price">PKR 7,400</p>
+        <button class="product-add" onclick="addToCart('Marbled Dreams Vase')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 10.08.37 PM.jpeg" alt="Donut Trio Vase Set">
+        <span class="product-tag">Fan Fave</span>
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Donut Trio Vase Set</p>
+        <p class="product-sub">Nordic Circle Ceramic Vases × 3</p>
+        <p class="product-price">PKR 16,500</p>
+        <button class="product-add" onclick="addToCart('Donut Trio Vase Set')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <img src="WhatsApp Image 2026-04-20 at 8.46.32 PM.jpeg" alt="Petal Arch Vase">
+        <span class="product-tag">New</span>
+        <div class="product-wish"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Petal Arch Vase</p>
+        <p class="product-sub">Sculpted Ceramic Statement Vase</p>
+        <p class="product-price">PKR 5,200</p>
+        <button class="product-add" onclick="addToCart('Petal Arch Vase')">Add to Cart</button>
+      </div>
+    </div>
+    
+   
+  
+  
+</section>
+<section class="about" id="about" style="padding:0;">
+  <div class="about-img">
+    <img src="/mnt/user-data/uploads/1776699892814_WhatsApp_Image_2026-04-20_at_8_43_34_PM.jpeg" alt="About Amber & Ash">
+    <div class="about-img-overlay"></div>
+  </div>
+  <div class="about-content">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Where Beauty <em>Meets</em> Budget</h2>
+    <p class="about-text">Amber & Ash is a home decor brand focused on affordable elegance. We believe every space tells a story, and our pieces are designed to bring warmth, personality, and beauty into your home. From glowing butterfly sconces to organic wooden shelves, each item is chosen with love and intention — because your home deserves to feel extraordinary.</p>
+    <div class="about-stats">
+      <div>
+        <p class="stat-num">200+</p>
+        <p class="stat-label">Happy Customers</p>
+      </div>
+      <div>
+        <p class="stat-num">50+</p>
+        <p class="stat-label">Unique Pieces</p>
+      </div>
+      <div>
+        <p class="stat-num">4.9★</p>
+        <p class="stat-label">Average Rating</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="why-header">
+    <p class="section-label">Why Us</p>
+    <h2 class="section-title">The Amber & Ash <em>Promise</em></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-up">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <h3 class="why-card-title">Affordable Prices</h3>
+      <p class="why-card-text">Premium aesthetics without the premium price tag. All pieces start under PKR 3,000.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <h3 class="why-card-title">Modern Aesthetic</h3>
+      <p class="why-card-text">Carefully curated designs that are Instagram-worthy, cozy, and timelessly elegant.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h3 class="why-card-title">High-Quality Materials</h3>
+      <p class="why-card-text">From solid oak shelves to hand-painted ceramics — we never compromise on craftsmanship.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3 class="why-card-title">Small Space Friendly</h3>
+      <p class="why-card-text">Every piece is designed to make even the smallest room feel curated and complete.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MIRRORS GALLERY -->
+
+<section class="mirrors" id="mirrors">
+  <div class="mirrors-header">
+    
+   <p class= "section-title" style="border: #6B6560;">COMING SOON</p>
+    <!--<p class="section-label" style="justify-content:center;">— Mirrors</p>-->
+    <h2 class="section-title">Our <em>Mirror</em> Collection</h2>
+    <p style="font-size:0.85rem;color:var(--text-light);margin-top:1rem;letter-spacing:0.04em;">Statement pieces that transform every wall into a work of art</p>
+  </div>
+  <div class="mirrors-grid">
+    <div class="mirror-tile fade-up">
+      <img src="WhatsApp Image 2026-04-20 at 8.53.32 PM.jpeg" alt="Crescent Moon LED Mirror">
+      <div class="mirror-tile-label">Crescent Moon LED</div>
+    </div>
+    <div class="mirror-tile fade-up">
+      <img src="WhatsApp Image 2026-04-20 at 8.53.37 PM.jpeg" alt="Wood Shelf Mirror">
+      <div class="mirror-tile-label">Wood Shelf Mirror</div>
+    </div>
+    <div class="mirror-tile fade-up">
+      <img src="WhatsApp Image 2026-04-20 at 8.46.36 PM.jpeg" alt="Arc Walnut Mirror">
+      <div class="mirror-tile-label">Arc Walnut Mirror</div>
+    </div>
+    <div class="mirror-tile fade-up">
+      <img src="WhatsApp Image 2026-04-20 at 8.46.34 PM.jpeg" alt="Gold Floral Mirror">
+      <div class="mirror-tile-label">Gold Floral Mirror</div>
+    </div>
+  </div>
+  <div class="mirrors-grid-bottom" style="margin-top:1.2rem;">
+    <div class="mirror-tile wide fade-up">
+      <img src="WhatsApp Image 2026-04-20 at 8.46.34 PM (1).jpeg" alt="Wavy Edge Mirror">
+      <div class="mirror-tile-label">Wavy Edge Round Mirror</div>
+    </div>
+    <div class="mirror-tile wide fade-up">
+      <img src="WhatsApp Image 2026-04-20 at 8.46.34 PM (2).jpeg" alt="Trio Wall Mirrors">
+      <div class="mirror-tile-label">Trio Statement Mirrors</div>
+    </div>
+    <div class="mirror-tile wide fade-up">
+      <img src="WhatsApp Image 2026-04-20 at 8.46.35 PM.jpeg" alt="Sunburst Mirror">
+      <div class="mirror-tile-label">Sunburst Gold Mirror</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="team-header">
+    <p class="section-label" style="justify-content:center;">— The People</p>
+    <h2 class="section-title">Meet the <em>Founders</em></h2>
+    <p style="font-size:0.85rem;color:var(--text-light);margin-top:1rem;letter-spacing:0.04em;">Four friends with one shared vision — beautiful homes for everyone</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card fade-up">
+      <div class="team-avatar">SN</div>
+      <p class="team-name">Suman Noor</p>
+      <p class="team-role">Co-Founder &amp; Designer</p>
+      <div class="team-divider"></div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">AW</div>
+      <p class="team-name">Ali Waris,Naina</p>
+      <p class="team-role">Co-Founder &amp; Developer</p>
+      <div class="team-divider"></div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">N</div>
+      <p class="team-name">Naina</p>
+      <p class="team-role">Co-Founder &amp; Content Manager</p>
+      <div class="team-divider"></div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">P</div>
+      <p class="team-name">Paras</p>
+      <p class="team-role">Co-Founder &amp;Research</p>
+      <div class="team-divider"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <p class="section-label" style="justify-content:center; margin-bottom:0.8rem;">Stay Connected</p>
+  <h2 class="section-title">Get <em>Inspired</em> Weekly</h2>
+  <p>Subscribe for styling tips, new arrivals, and exclusive offers</p>
+  <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+    <input type="email" placeholder="your@email.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+  <p style="margin-top:1rem; font-size:0.72rem; color:var(--text-light);">✉ amberandash.pk@gmail.com</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand-name">Amber <em>&</em> Ash</p>
+      <p class="footer-desc">Turning spaces into stories. Affordable, elegant home decor that transforms your everyday surroundings into something beautiful.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/amber.andash?igsh=MWVqaGIwbWljM3E4Zg==" target="_blank" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.facebook.com/share/1Dgj8pNaBU/" target="_blank" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" title="Pinterest">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.19-.77 1.26-5.33 1.26-5.33s-.32-.64-.32-1.59c0-1.49.87-2.6 1.94-2.6.92 0 1.36.69 1.36 1.52 0 .92-.59 2.31-.89 3.6-.25 1.07.53 1.95 1.58 1.95 1.9 0 3.36-2 3.36-4.89 0-2.56-1.84-4.35-4.47-4.35-3.04 0-4.83 2.28-4.83 4.64 0 .92.35 1.9.79 2.44.09.11.1.2.07.31-.08.33-.26 1.07-.3 1.22-.05.2-.16.24-.38.15-1.42-.66-2.3-2.75-2.3-4.43 0-3.59 2.61-6.9 7.53-6.9 3.95 0 7.02 2.81 7.02 6.57 0 3.91-2.47 7.07-5.9 7.07-1.15 0-2.23-.6-2.6-1.3l-.71 2.64c-.26.99-.95 2.23-1.41 2.99.99.31 2.05.47 3.14.47 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        </a>
+        <a href="#" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Quick Links</p>
+      <ul class="footer-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#categories">Shop</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Categories</p>
+      <ul class="footer-links">
+        <li><a href="#">Lamps</a></li>
+        <li><a href="#">Wall Decor</a></li>
+        <li><a href="#">Shelves</a></li>
+        <li><a href="#">Mirrors</a></li>
+        <li><a href="#">Home Accessories</a></li>
+        <li><a href="#">Vases</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Support</p>
+      <ul class="footer-links">
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="mailto:amberandash.pk@gmail.com">Email Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Amber & Ash. All rights reserved. Made with ♥ in Pakistan.</p>
+    <p><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></p>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function addToCart(name) { showToast('✓  ' + name + ' added to cart'); }
+
+  function handleNewsletter(e) {
+    e.preventDefault();
+    showToast('✓  You\'re subscribed! Welcome to Amber & Ash ✨');
+    e.target.reset();
+  }
+
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow = window.scrollY > 40
+      ? '0 4px 30px rgba(44,40,37,0.08)' : 'none';
+  });
+</script>
+</body>
+</html>
